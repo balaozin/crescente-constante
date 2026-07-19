@@ -1,0 +1,311 @@
+/* ============================================================
+   CRESCENTE CONSTANTE – Estilos Globais
+   ============================================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: #F5F5F5;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ============================================================
+   CONTAINER PRINCIPAL
+   ============================================================ */
+
+.container {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* ============================================================
+   LADO ESQUERDO – Mascote
+   ============================================================ */
+
+.lado-esquerdo {
+    flex: 1;
+    background-color: #F5F5F5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+}
+
+.mascote-box {
+    text-align: center;
+    color: #000000;
+}
+
+.mascote-box h2 {
+    font-size: 1.2rem;
+    font-weight: 300;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    color: #CC0000;
+}
+
+.mascote-box h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #1E1E1E;
+}
+
+.mascote-box p {
+    font-size: 0.9rem;
+    font-weight: 300;
+    opacity: 0.85;
+    margin-bottom: 30px;
+    color: #666666;
+}
+
+.mascote-box img {
+    width: 100%;
+    max-width: 380px;
+    filter: drop-shadow(0px 10px 20px rgba(0,0,0,0.2));
+}
+
+/* ============================================================
+   LINHA DIVISÓRIA
+   ============================================================ */
+
+.divisoria {
+    width: 2px;
+    background: linear-gradient(to bottom, transparent, #CCCCCC, transparent);
+    min-height: 100vh;
+}
+
+/* ============================================================
+   LADO DIREITO – Formulário
+   ============================================================ */
+
+.lado-direito {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    background-color: #F5F5F5;
+}
+
+.lado-direito-conteudo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 420px;
+}
+
+/* ============================================================
+   CARD DE LOGIN
+   ============================================================ */
+
+.card-login {
+    background-color: #FFFFFF;
+    border-radius: 16px;
+    padding: 48px 40px;
+    width: 100%;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+}
+
+.card-login h2 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #1E1E1E;
+    margin-bottom: 6px;
+}
+
+.subtitulo {
+    font-size: 0.9rem;
+    color: #666666;
+    margin-bottom: 32px;
+}
+
+/* ============================================================
+   FORMULÁRIO
+   ============================================================ */
+
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.formulario label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #1E1E1E;
+    margin-bottom: -8px;
+}
+
+/* ============================================================
+   INPUT BOX COM ÍCONES
+   ============================================================ */
+
+.input-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.icone-input {
+    position: absolute;
+    left: 14px;
+    color: #AAAAAA;
+    font-size: 0.9rem;
+    pointer-events: none;
+}
+
+.icone-senha {
+    position: absolute;
+    right: 14px;
+    color: #AAAAAA;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.icone-senha:hover {
+    color: #CC0000;
+}
+
+.input-box input {
+    width: 100%;
+    padding: 12px 40px 12px 40px;
+    border: 1.5px solid #DDDDDD;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    color: #1E1E1E;
+    background-color: #FAFAFA;
+    transition: border-color 0.3s;
+    outline: none;
+}
+
+.input-box input:focus {
+    border-color: #CC0000;
+    background-color: #FFFFFF;
+}
+
+/* ============================================================
+   LINKS
+   ============================================================ */
+
+.links {
+    display: flex;
+    justify-content: space-between;
+    margin-top: -4px;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.links a {
+    font-size: 0.82rem;
+    color: #CC0000;
+    text-decoration: none;
+    font-weight: 500;
+    transition: opacity 0.2s;
+}
+
+.links a:hover {
+    opacity: 0.7;
+}
+
+/* ============================================================
+   BOTÃO
+   ============================================================ */
+
+.formulario button {
+    width: 100%;
+    padding: 14px;
+    background-color: #CC0000;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s;
+    margin-top: 8px;
+}
+
+.formulario button:hover {
+    background-color: #AA0000;
+}
+
+.formulario button:active {
+    transform: scale(0.98);
+}
+
+/* ============================================================
+   RESPONSIVO – Tablet e Celular
+   ============================================================ */
+
+@media (max-width: 768px) {
+    body {
+        min-height: 100vh;
+        height: auto;
+    }
+
+    .container {
+        flex-direction: column;
+        min-height: 100vh;
+    }
+
+    .divisoria {
+        width: 100%;
+        min-height: 2px;
+        background: linear-gradient(to right, transparent, #CCCCCC, transparent);
+    }
+
+    .lado-esquerdo {
+        padding: 32px 20px 16px;
+    }
+
+    .mascote-box img {
+        max-width: 180px;
+    }
+
+    .mascote-box h1 {
+        font-size: 1.5rem;
+    }
+
+    .mascote-box h2 {
+        font-size: 1rem;
+    }
+
+    .mascote-box p {
+        margin-bottom: 16px;
+    }
+
+    .lado-direito {
+        padding: 20px 20px 40px;
+    }
+
+    .card-login {
+        padding: 32px 24px;
+    }
+}
+
+@media (max-width: 380px) {
+    .mascote-box img {
+        max-width: 140px;
+    }
+
+    .card-login {
+        padding: 24px 18px;
+    }
+
+    .card-login h2 {
+        font-size: 1.5rem;
+    }
+}

@@ -1,0 +1,267 @@
+/* ============================================================
+   CRESCENTE CONSTANTE – Cadastro
+   ============================================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+html, body {
+    min-height: 100vh;
+}
+
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ============================================================
+   FUNDO – Imagem da Refinaria
+   ============================================================ */
+
+.bg-refinaria {
+    width: 100%;
+    min-height: 100vh;
+    background-image: url('../img/refinaria.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    position: relative;
+}
+
+.bg-refinaria::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(3px);
+}
+
+/* ============================================================
+   CARD DE CADASTRO
+   ============================================================ */
+
+.card-cadastro {
+    position: relative;
+    background-color: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    padding: 48px 40px;
+    width: 100%;
+    max-width: 480px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.3);
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================
+   CABEÇALHO
+   ============================================================ */
+
+.cabecalho {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.cabecalho h1 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #CC0000;
+    margin-bottom: 8px;
+}
+
+.cabecalho .slogan {
+    font-size: 0.85rem;
+    color: #1E1E1E;
+    font-style: italic;
+    font-weight: 500;
+    margin-bottom: 6px;
+    line-height: 1.5;
+}
+
+.cabecalho .subtitulo {
+    font-size: 0.85rem;
+    color: #666666;
+    margin-top: 4px;
+}
+
+/* ============================================================
+   FORMULÁRIO
+   ============================================================ */
+
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.formulario label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #1E1E1E;
+    margin-bottom: -6px;
+}
+
+/* ============================================================
+   INPUT BOX COM ÍCONES
+   ============================================================ */
+
+.input-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.icone-input {
+    position: absolute;
+    left: 14px;
+    color: #AAAAAA;
+    font-size: 0.9rem;
+    pointer-events: none;
+}
+
+.icone-senha {
+    position: absolute;
+    right: 14px;
+    color: #AAAAAA;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.icone-senha:hover {
+    color: #CC0000;
+}
+
+.input-box input {
+    width: 100%;
+    padding: 12px 40px 12px 40px;
+    border: 1.5px solid #DDDDDD;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    color: #1E1E1E;
+    background-color: #FAFAFA;
+    transition: border-color 0.3s;
+    outline: none;
+}
+
+.input-box input:focus {
+    border-color: #CC0000;
+    background-color: #FFFFFF;
+}
+
+.input-box input:invalid {
+    border-color: #DDDDDD;
+}
+
+.input-box input:valid {
+    border-color: #CC0000;
+}
+
+/* ============================================================
+   BOTÃO
+   ============================================================ */
+
+.formulario button {
+    width: 100%;
+    padding: 14px;
+    background-color: #CC0000;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s;
+    margin-top: 6px;
+}
+
+.formulario button:hover {
+    background-color: #AA0000;
+}
+
+.formulario button:active {
+    transform: scale(0.98);
+}
+
+/* ============================================================
+   LINK LOGIN
+   ============================================================ */
+
+.link-login {
+    text-align: center;
+    font-size: 0.85rem;
+    color: #666666;
+}
+
+.link-login a {
+    color: #CC0000;
+    font-weight: 600;
+    text-decoration: none;
+    transition: opacity 0.2s;
+}
+
+.link-login a:hover {
+    opacity: 0.7;
+}
+
+/* ============================================================
+   RESPONSIVO
+   ============================================================ */
+
+@media (max-width: 768px) {
+    html, body {
+        height: 100%;
+        background-color: #1a1a1a;
+    }
+
+    body {
+        display: block;
+    }
+
+    .bg-refinaria {
+        min-height: 100vh;
+        min-height: 100dvh;
+        height: auto;
+        background-attachment: scroll;
+        background-position: center top;
+        align-items: flex-start;
+        padding: 24px 16px;
+        box-sizing: border-box;
+    }
+
+    .card-cadastro {
+        padding: 32px 24px;
+        margin: 24px auto;
+    }
+
+    .cabecalho h1 {
+        font-size: 1.35rem;
+    }
+}
+
+@media (max-width: 380px) {
+    .card-cadastro {
+        padding: 24px 18px;
+        border-radius: 16px;
+    }
+
+    .cabecalho h1 {
+        font-size: 1.2rem;
+    }
+
+    .cabecalho .slogan {
+        font-size: 0.78rem;
+    }
+}

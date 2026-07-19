@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crescente Constante – Dashboard</title>
+    <link rel="icon" type="image/png" href="../img/logoRTT.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+
+    <div class="menu-overlay" onclick="toggleMenu()"></div>
+
+    <aside class="menu-lateral">
+
+        <div class="menu-logo">
+            <span>Portal Crescente Constante</span>
+            <button class="btn-fechar-menu" onclick="toggleMenu()" aria-label="Fechar menu">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <nav class="menu-nav">
+            <a href="#inicio" class="menu-item ativo" onclick="mostrarSecao('inicio', this)">
+                <i class="fa-solid fa-house"></i>
+                <span>Início</span>
+            </a>
+            <a href="#sugestoes" class="menu-item" onclick="mostrarSecao('sugestoes', this)">
+                <i class="fa-solid fa-lightbulb"></i>
+                <span>Sugestões</span>
+            </a>
+            <a href="#projetos" class="menu-item" onclick="mostrarSecao('projetos', this)">
+                <i class="fa-solid fa-clipboard-list"></i>
+                <span>Meus Projetos</span>
+            </a>
+            <a href="#colaboradores" class="menu-item" onclick="mostrarSecao('colaboradores', this)">
+                <i class="fa-solid fa-users"></i>
+                <span>Colaboradores</span>
+            </a>
+            <a href="#aprovacoes" class="menu-item" id="nav-aprovacoes" onclick="mostrarSecao('aprovacoes', this)" style="display:none;">
+                <i class="fa-solid fa-clipboard-check"></i>
+                <span>Aprovações</span>
+            </a>
+            <a href="#sobre" class="menu-item" onclick="mostrarSecao('sobre', this)">
+                <i class="fa-solid fa-building"></i>
+                <span>Sobre</span>
+            </a>
+        </nav>
+
+        <div class="menu-rodape">
+            <a href="#configuracoes" class="menu-item" id="nav-configuracoes" onclick="mostrarSecao('configuracoes', this)">
+                <i class="fa-solid fa-gear"></i>
+                <span>Configurações</span>
+            </a>
+            <a href="#" class="menu-item sair" onclick="fazerLogout(); return false;">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Sair</span>
+            </a>
+        </div>
+
+    </aside>
+
+    <main class="conteudo">
+
+        <header class="cabecalho-topo">
+            <div class="cabecalho-esquerda">
+                <button class="btn-hamburguer" onclick="toggleMenu()" aria-label="Abrir ou fechar menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div class="boas-vindas">
+                    <h1>Olá, <span id="nome-usuario">Colaborador</span>! 👋</h1>
+                    <p>Bem-vindo ao Portal Crescente Constante</p>
+                </div>
+            </div>
+
+            <div class="perfil-topo" onclick="toggleMenuPerfil(event)">
+                <i class="fa-solid fa-user-circle"></i>
+
+                <div class="dropdown-perfil" id="dropdown-perfil">
+                    <div class="dropdown-perfil-header">
+                        <i class="fa-solid fa-user-circle"></i>
+                        <div>
+                            <p class="dropdown-perfil-nome" id="dropdown-nome">Carregando...</p>
+                            <p class="dropdown-perfil-email" id="dropdown-email"></p>
+                        </div>
+                    </div>
+                    <button class="dropdown-perfil-item" onclick="event.stopPropagation(); mostrarSecao('configuracoes', document.getElementById('nav-configuracoes')); document.getElementById('dropdown-perfil').classList.remove('aberto');">
+                        <i class="fa-solid fa-user"></i> Ver perfil
+                    </button>
+                    <button class="dropdown-perfil-item sair" onclick="event.stopPropagation(); fazerLogout();">
+                        <i class="fa-solid fa-right-from-bracket"></i> Sair
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- SEÇÃO: INÍCIO -->
+        <section id="inicio" class="secao ativa">
+
+            <div class="cards-resumo">
+                <div class="card-resumo vermelho card-clicavel" onclick="irParaSugestoes()">
+                    <div class="card-resumo-icone">
+                        <i class="fa-solid fa-lightbulb"></i>
+                    </div>
+                    <div class="card-resumo-info">
+                        <h3 id="total-sugestoes">...</h3>
+                        <p>Total de Sugestões</p>
+                    </div>
+                </div>
+                <div class="card-resumo verde card-clicavel" onclick="irParaSugestoes()">
+                    <div class="card-resumo-icone">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <div class="card-resumo-info">
+                        <h3 id="total-aprovadas">...</h3>
+                        <p>Aprovadas</p>
+                    </div>
+                </div>
+                <div class="card-resumo amarelo card-clicavel" onclick="irParaSugestoes()">
+                    <div class="card-resumo-icone">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+                    <div class="card-resumo-info">
+                        <h3 id="total-analise">...</h3>
+                        <p>Em Análise</p>
+                    </div>
+                </div>
+                <div class="card-resumo cinza">
+                    <div class="card-resumo-icone">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <div class="card-resumo-info">
+                        <h3 id="total-colaboradores">...</h3>
+                        <p>Colaboradores</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="area-nova-sugestao">
+                <button class="btn-nova-sugestao" onclick="mostrarSecao('sugestoes', null)">
+                    <i class="fa-solid fa-plus"></i>
+                    Nova Sugestão
+                </button>
+            </div>
+
+            <div class="feed-titulo">
+                <h2>Sugestões Recentes</h2>
+            </div>
+
+            <div class="feed" id="feed-recentes">
+                <p style="color: var(--texto-sec);">Carregando sugestões...</p>
+            </div>
+
+        </section>
+
+        <!-- SEÇÃO: SUGESTÕES -->
+        <section id="sugestoes" class="secao">
+            <h2>Nova Sugestão</h2>
+            <p class="secao-subtitulo">Compartilhe sua ideia com a equipe!</p>
+
+            <div class="card-form">
+                <div class="formulario">
+
+                    <label for="titulo-sugestao">Título da sugestão</label>
+                    <div class="input-box">
+                        <i class="fa-solid fa-lightbulb icone-input"></i>
+                        <input type="text" id="titulo-sugestao" placeholder="Digite um título claro e objetivo">
+                    </div>
+
+                    <label for="categoria">Categoria</label>
+                    <div class="input-box">
+                        <i class="fa-solid fa-tag icone-input"></i>
+                        <select id="categoria">
+                            <option value="">Selecione uma categoria</option>
+                            <option value="sms">SMS</option>
+                            <option value="qualidade">Qualidade</option>
+                            <option value="ferramentaria">Ferramentaria</option>
+                            <option value="manutencao">Manutenção</option>
+                            <option value="processos">Processos</option>
+                            <option value="soldagem">Soldagem</option>
+                            <option value="caldeiraria">Caldeiraria</option>
+                            <option value="funileiro">Funileiro</option>
+                            <option value="isolador">Isolador</option>
+                            <option value="outros">Outros</option>
+                        </select>
+                    </div>
+
+                    <label for="descricao">Descrição da sugestão</label>
+                    <textarea id="descricao" placeholder="Descreva sua sugestão em detalhes..." rows="5"></textarea>
+
+                    <label for="visibilidade">Visibilidade</label>
+                    <div class="input-box">
+                        <i class="fa-solid fa-eye icone-input"></i>
+                        <select id="visibilidade">
+                            <option value="todos">Todos os colaboradores</option>
+                            <option value="lideranca">Somente liderança</option>
+                        </select>
+                    </div>
+
+                    <button onclick="enviarSugestao()" class="btn-enviar">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        Enviar Sugestão
+                    </button>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO: MEUS PROJETOS -->
+        <section id="projetos" class="secao">
+            <h2>Meus Projetos</h2>
+            <p class="secao-subtitulo">Acompanhe o status das suas sugestões</p>
+
+            <div class="feed" id="feed-meus-projetos">
+                <p style="color: var(--texto-sec);">Carregando seus projetos...</p>
+            </div>
+        </section>
+
+        <!-- SEÇÃO: COLABORADORES -->
+        <section id="colaboradores" class="secao">
+            <h2>Colaboradores</h2>
+            <p class="secao-subtitulo">Conheça quem faz parte do portal</p>
+
+            <div class="grid-colaboradores" id="grid-colaboradores">
+                <p style="color: var(--texto-sec);">Carregando colaboradores...</p>
+            </div>
+        </section>
+
+        <!-- SEÇÃO: APROVAÇÕES (somente liderança) -->
+        <section id="aprovacoes" class="secao">
+            <h2>Aprovações</h2>
+            <p class="secao-subtitulo">Avalie as sugestões pendentes e em análise</p>
+
+            <div class="feed" id="feed-aprovacoes">
+                <p style="color: var(--texto-sec);">Carregando sugestões para avaliação...</p>
+            </div>
+        </section>
+
+        <!-- SEÇÃO: SOBRE -->
+        <section id="sobre" class="secao">
+            <h2>Sobre</h2>
+
+            <!-- Sobre a Empresa -->
+            <div class="card-sobre">
+                <div class="sobre-logo">
+                    <img src="../img/logoRTT.png" alt="Logo Rema Tip Top">
+                </div>
+                <div class="sobre-texto">
+                    <h3>Rema Tip Top</h3>
+                    <p>A <strong>Rema Tip Top</strong> é uma empresa alemã de renome mundial, fundada em 1922, especializada em soluções de reparo, manutenção e proteção de equipamentos industriais. Com presença em mais de 170 países, a empresa se destaca pela excelência em produtos voltados para a indústria de mineração, petróleo e gás, construção civil e manufatura.</p>
+                    <p>No Brasil, a Rema Tip Top atua de forma expressiva no setor industrial, com equipes especializadas prestando serviços dentro de grandes complexos industriais, como a <strong>Refinaria Henrique Lage (REVAP)</strong>, em São José dos Campos – SP.</p>
+                    <p>A empresa une a tradição e tecnologia alemã com a garra e inovação brasileira, promovendo um ambiente de trabalho seguro, eficiente e em constante evolução.</p>
+                    <div class="sobre-info">
+                        <div class="info-item">
+                            <i class="fa-solid fa-globe"></i>
+                            <span>www.rematiptop.com.br</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span>Refinaria Henrique Lage (REVAP) – São José dos Campos, SP</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fa-solid fa-industry"></i>
+                            <span>Setor Industrial – Manutenção e Proteção de Equipamentos</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sobre o Projeto -->
+            <div class="card-sobre projeto" style="margin-top: 24px;">
+                <div class="sobre-mascote">
+                    <img src="../img/mascoteRTT2.png" alt="Mascote Crescente Constante">
+                </div>
+                <div class="sobre-texto">
+                    <h3>Portal Crescente Constante</h3>
+                    <p>O <strong>Portal Crescente Constante</strong> é uma iniciativa desenvolvida para transformar o ambiente de trabalho da Rema Tip Top em um espaço de inovação contínua. O projeto nasceu da ideia de que cada colaborador tem algo valioso a contribuir — e que essas contribuições, quando bem organizadas, podem gerar mudanças reais.</p>
+                    <p>Por meio deste portal, os colaboradores podem enviar sugestões de melhorias em áreas como SMS, qualidade, ferramentaria e processos. Essas ideias chegam diretamente à liderança, que as avalia e as coloca em prática junto com os colaboradores.</p>
+                    <p><em>"Sua ideia de hoje é o projeto que transforma o amanhã."</em></p>
+                    <div class="sobre-info">
+                        <div class="info-item">
+                            <i class="fa-solid fa-bullseye"></i>
+                            <span>Objetivo: Promover melhorias contínuas através da participação ativa dos colaboradores</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fa-solid fa-code"></i>
+                            <span>Tecnologias: HTML5, CSS3, JavaScript e Firebase</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fa-solid fa-calendar"></i>
+                            <span>Início do projeto: 01/07/2026</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- SEÇÃO: CONFIGURAÇÕES -->
+        <section id="configuracoes" class="secao">
+            <h2>Configurações</h2>
+            <p class="secao-subtitulo">Personalize sua experiência no portal</p>
+
+            <div class="cards-config">
+
+                <div class="card-config">
+                    <div class="config-titulo">
+                        <i class="fa-solid fa-lock"></i>
+                        <h3>Privacidade</h3>
+                    </div>
+                    <div class="config-opcao">
+                        <label>Quem pode ver minhas sugestões</label>
+                        <select>
+                            <option>Todos os colaboradores</option>
+                            <option>Somente liderança</option>
+                        </select>
+                    </div>
+                    <div class="config-opcao">
+                        <label>Quem pode comentar nas minhas sugestões</label>
+                        <select>
+                            <option>Todos os colaboradores</option>
+                            <option>Somente liderança</option>
+                        </select>
+                    </div>
+                    <div class="config-opcao">
+                        <label>Quem pode ver meu perfil</label>
+                        <select>
+                            <option>Todos os colaboradores</option>
+                            <option>Somente eu e a liderança</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="card-config">
+                    <div class="config-titulo">
+                        <i class="fa-solid fa-moon"></i>
+                        <h3>Tema</h3>
+                    </div>
+                    <div class="config-opcao tema-opcao">
+                        <label>Tema escuro</label>
+                        <label class="toggle">
+                            <input type="checkbox" id="toggleTema" onchange="alternarTema()">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <p class="config-desc">Ative o tema escuro para uma experiência mais confortável em ambientes com pouca luz.</p>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <script type="module" src="../js/script.js"></script>
+</body>
+</html>

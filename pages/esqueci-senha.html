@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crescente Constante – Esqueci minha senha</title>
+    <link rel="icon" type="image/png" href="../img/logoRTT.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/esqueci-senha.css">
+</head>
+<body>
+
+    <div class="bg-refinaria">
+
+        <div class="card-esqueci" id="card-principal">
+
+            <!-- Ícone -->
+            <div class="icone-topo">
+                <i class="fa-solid fa-lock-open"></i>
+            </div>
+
+            <!-- Cabeçalho -->
+            <div class="cabecalho">
+                <h1>Portal Crescente Constante</h1>
+                <p class="slogan">Recuperação de acesso</p>
+                <p class="subtitulo">Digite seu e-mail corporativo e enviaremos um link para redefinir sua senha.</p>
+            </div>
+
+            <!-- Formulário -->
+            <div class="formulario">
+
+                <label for="email">E-mail corporativo</label>
+                <div class="input-box">
+                    <i class="fa-solid fa-envelope icone-input"></i>
+                    <input type="email" id="email"
+                        placeholder="seunome@rttshop.com.br"
+                        pattern="[a-zA-Z0-9._%+\-]+@rttshop\.com\.br"
+                        title="Use seu e-mail corporativo @rttshop.com.br">
+                </div>
+
+                <button onclick="enviarRecuperacao()">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    Enviar link de recuperação
+                </button>
+
+                <a href="../index.html" class="link-voltar">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Voltar ao login
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- Card de Confirmação (aparece após envio) -->
+        <div class="card-esqueci" id="card-confirmacao" style="display:none;">
+
+            <div class="icone-topo sucesso">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+
+            <div class="cabecalho">
+                <h1>E-mail enviado!</h1>
+                <p class="subtitulo">Verifique sua caixa de entrada em <strong id="email-enviado"></strong> e siga as instruções para redefinir sua senha.</p>
+            </div>
+
+            <div class="formulario">
+                <a href="../index.html" class="btn-voltar">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Voltar ao login
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script type="module" src="../js/script.js"></script>
+</body>
+</html>
